@@ -1,12 +1,11 @@
-import React, { useState } from "react";
-import { injectIntl } from "react-intl";
+import React, { useState, useEffect } from "react";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 
-import { GetIconComponent, FormattedMessage, TextInput, formatMessageWithValues } from "@openimis/fe-core";
+import { GetIconComponent, FormattedMessage, TextInput, formatMessageWithValues, injectIntl } from "@openimis/fe-core";
 import { Fab, Grid } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { createInvoiceEventMessage } from "../actions";
@@ -21,7 +20,15 @@ const StyledInvoiceEventMessageDialog = styled('div')(({ theme }) => ({
 
 const InvoiceEventMessageDialog = ({ intl, invoice, createInvoiceEventMessage }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [eventMessage, setEventMessage] = useState({ invoiceId: invoice.id, ...EMPTY_EVENT_MESSAGE });
+  const [eventMessage, setEventMessage] = useState({ invoiceId: invoice?.id, ...EMPTY_EVENT_MESSAGE });
+
+  useEffect(
+    () =>
+      setEventMessage((eventMessage) =>
+        eventMessage.invoiceId === invoice?.id ? eventMessage : { ...eventMessage, invoiceId: invoice?.id },
+      ),
+    [invoice?.id],
+  );
 
   const handleOpen = () => setIsOpen(true);
 

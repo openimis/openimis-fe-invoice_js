@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { injectIntl } from "react-intl";
+import React, { useState, useEffect } from "react";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
@@ -13,6 +12,7 @@ import {
   formatMessageWithValues,
   formatMessage,
   GetIconComponent,
+  injectIntl,
 } from "@openimis/fe-core";
 import { Fab, Grid, IconButton, Tooltip } from "@mui/material";
 import { styled } from "@mui/material/styles";
@@ -26,7 +26,7 @@ import PaymentInvoiceStatusPicker from "../pickers/PaymentInvoiceStatusPicker";
 const AddIcon = GetIconComponent("Add")
 const EditIcon = GetIconComponent("Edit")
 const StyledGrid = styled(Grid)(({ theme }) => ({
-  ...theme.paper?.item ?? {},
+  ...theme.paper?.item,
 }));
 
 const BillPaymentDialog = ({
@@ -38,7 +38,12 @@ const BillPaymentDialog = ({
   updatePaymentInvoice,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [payment, setPayment] = useState({ billId: bill.id, ...(billPayment ?? EMPTY_PAYMENT_INVOICE) });
+  const [payment, setPayment] = useState({ billId: bill?.id, ...(billPayment ?? EMPTY_PAYMENT_INVOICE) });
+
+  useEffect(
+    () => setPayment((payment) => (payment.billId === bill?.id ? payment : { ...payment, billId: bill?.id })),
+    [bill?.id],
+  );
   const isNew = !billPayment;
 
   const handleOpen = () => setIsOpen(true);

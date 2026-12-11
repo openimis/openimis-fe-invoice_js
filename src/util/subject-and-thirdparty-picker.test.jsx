@@ -1,4 +1,3 @@
-import React from "react";
 import { describe, expect, it } from "vitest";
 import { getSubjectAndThirdpartyTypePicker } from "./subject-and-thirdparty-picker";
 import { INVOICE_SUBJECT_AND_THIRDPARTY_PICKER_CONTRIBUTION_KEY } from "../constants";

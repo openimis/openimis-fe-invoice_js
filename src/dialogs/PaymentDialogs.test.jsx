@@ -22,6 +22,7 @@ vi.mock("@openimis/fe-core", async () => {
     ...core,
     formatMessage: i18n.formatMessage,
     formatMessageWithValues: i18n.formatMessageWithValues,
+    injectIntl: i18n.injectIntl,
     GetIconComponent: icons.default,
     withModulesManager: modules.default,
     SelectInput: selectInput.default,
@@ -39,7 +40,7 @@ const { default: InvoicePaymentDialog } = await import("./InvoicePaymentDialog")
 const { default: BillPaymentDialog } = await import("./BillPaymentDialog");
 const { ACTION_TYPE } = await import("../reducer");
 const { SUCCESS } = await import("../util/action-type");
-const { makeStore, mockModulesManager, renderWithProviders, screen, userEvent, waitFor } = await import(
+const { fireEvent, makeStore, mockModulesManager, renderWithProviders, screen, userEvent, waitFor } = await import(
   "@openimis/fe-core/testing"
 );
 
@@ -110,7 +111,7 @@ const fillNewPayment = async () => {
     ["paymentInvoice.datePayment", "2026-03-01"],
     ["Payment origin", "bank"],
   ]) {
-    await userEvent.type(screen.getByRole("textbox", { name: label }), value);
+    fireEvent.change(screen.getByRole("textbox", { name: label }), { target: { value } });
   }
 };
 

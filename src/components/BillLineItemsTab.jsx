@@ -1,6 +1,5 @@
 import React from "react";
-import { Tab } from "@mui/material";
-import { formatMessage, PublishedComponent } from "@openimis/fe-core";
+import { formatMessage, PublishedComponent, Tab } from "@openimis/fe-core";
 import { BILL_LINE_ITEMS_TAB_VALUE } from "../constants";
 import BillLineItemsSearcher from "./BillLineItemsSearcher";
 
@@ -15,7 +14,7 @@ const BillLineItemsTabLabel = ({ intl, onChange, tabStyle, isSelected }) => (
 );
 
 const BillLineItemsTabPanel = ({ value, bill }) => (
-  <PublishedComponent pubRef="policyHolder.TabPanel" module="bill" index={BILL_LINE_ITEMS_TAB_VALUE} value={value}>
+  <PublishedComponent pubRef="core.TabPanel" module="bill" index={BILL_LINE_ITEMS_TAB_VALUE} value={value}>
     <BillLineItemsSearcher bill={bill}/>
   </PublishedComponent>
 );

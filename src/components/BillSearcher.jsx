@@ -1,7 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import { bindActionCreators } from "redux";
 import { connect, useSelector } from "react-redux";
-import { injectIntl } from "react-intl";
 
 import { IconButton, Tooltip, Button, Dialog, DialogActions, DialogTitle, DialogContent } from "@mui/material";
 
@@ -18,6 +17,7 @@ import {
   downloadExport,
   decodeId,
   GetIconComponent,
+  injectIntl,
 } from "@openimis/fe-core";
 import { fetchBills, deleteBill, fetchBillsExport } from "../actions";
 import {
@@ -42,7 +42,6 @@ const BillSearcher = ({
   history,
   rights,
   coreConfirm,
-  confirmed,
   journalize,
   submittingMutation,
   mutation,
@@ -79,13 +78,6 @@ const BillSearcher = ({
     }
   }, [billToDelete]);
 
-  useEffect(() => {
-    if (billToDelete && confirmed) {
-      confirmedAction();
-      setDeletedBillUuids([...deletedBillUuids, billToDelete.id]);
-    }
-    billToDelete && confirmed !== null && setBillToDelete(null);
-  }, [confirmed]);
 
   useEffect(() => {
     if (errorBillsExport) {
@@ -126,8 +118,18 @@ const BillSearcher = ({
           code: billToDelete.code,
         }),
         formatMessage(intl, "bill", "delete.confirm.message"),
+        {
+          // The answer comes back to this caller only, so the row bookkeeping that
+          // used to live in a `confirmed` effect belongs here too (OP-3190).
+          onConfirm: () => {
+            confirmedAction();
+            setDeletedBillUuids((uuids) => [...uuids, billToDelete.id]);
+            setBillToDelete(null);
+          },
+          onCancel: () => setBillToDelete(null),
+        },
       ),
-    [billToDelete],
+    [billToDelete, confirmedAction],
   );
 
   const fetch = useCallback(
@@ -357,7 +359,6 @@ const mapStateToProps = (state) => ({
   bills: state.invoice.bills,
   billsPageInfo: state.invoice.billsPageInfo,
   billsTotalCount: state.invoice.billsTotalCount,
-  confirmed: state.core.confirmed,
   submittingMutation: state.invoice.submittingMutation,
   mutation: state.invoice.mutation,
   fetchingBillsExport: state.invoice.fetchingBillsExport,

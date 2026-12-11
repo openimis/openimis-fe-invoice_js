@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { injectIntl } from "react-intl";
+import React, { useState, useEffect } from "react";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
@@ -13,6 +12,7 @@ import {
   formatMessageWithValues,
   formatMessage,
   GetIconComponent,
+  injectIntl,
 } from "@openimis/fe-core";
 import { Fab, Grid, IconButton, Tooltip } from "@mui/material";
 import { styled } from "@mui/material/styles";
@@ -39,7 +39,16 @@ const InvoicePaymentDialog = ({
   updatePaymentInvoice,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [payment, setPayment] = useState({ invoiceId: invoice.id, ...(invoicePayment ?? EMPTY_PAYMENT_INVOICE) });
+  const [payment, setPayment] = useState({ invoiceId: invoice?.id, ...(invoicePayment ?? EMPTY_PAYMENT_INVOICE) });
+
+  useEffect(
+    () =>
+      setPayment((payment) =>
+        payment.invoiceId === invoice?.id ? payment : { ...payment, invoiceId: invoice?.id },
+      ),
+    [invoice?.id],
+  );
+
   const isNew = !invoicePayment;
 
   const handleOpen = () => setIsOpen(true);
@@ -98,7 +107,7 @@ const InvoicePaymentDialog = ({
           </DialogTitle>
           <DialogContent>
             <Grid container spacing={2} className="item">
-              <Grid container item xs={12} spacing={2}>
+              <Grid container size={12} spacing={2}>
                 <Grid size={6} className="item">
                   <PaymentInvoiceStatusPicker
                     label="paymentInvoice.reconciliationStatus.label"
