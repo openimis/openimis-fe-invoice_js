@@ -107,7 +107,7 @@ const InvoicePaymentDialog = ({
           </DialogTitle>
           <DialogContent>
             <Grid container spacing={2} className="item">
-              <Grid container item xs={12} spacing={2}>
+              <Grid container size={12} spacing={2}>
                 <Grid size={6} className="item">
                   <PaymentInvoiceStatusPicker
                     label="paymentInvoice.reconciliationStatus.label"
